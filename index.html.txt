@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday Princee</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merienda:wght@700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#fff0f8;
+      --bg2:#e8f7ff;
+      --accent:#ff2d7a;
+      --accent-2:#ff83c7;
+      --muted:#5a5a5a;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Poppins,Arial; background:linear-gradient(135deg,var(--bg1),var(--bg2));}
+
+    .stage{height:100vh; width:100vw; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;}
+
+    .glow{position:absolute; border-radius:50%; filter:blur(80px); opacity:0.28;}
+    .g1{width:420px;height:420px;background:radial-gradient(circle at 30% 30%,#ffd7ef,transparent 40%);left:-80px;top:-60px}
+    .g2{width:520px;height:520px;background:radial-gradient(circle at 70% 70%,#d8f3ff,transparent 40%);right:-120px;bottom:-100px}
+
+    .card{
+      width:min(920px,94%);
+      max-width:1100px;
+      height:min(680px,86vh);
+      background:linear-gradient(180deg,rgba(255,255,255,0.92),rgba(255,255,255,0.85));
+      border-radius:28px;
+      box-shadow:0 30px 80px rgba(20,20,50,0.12);
+      display:flex; gap:24px; padding:28px; align-items:center; position:relative;
+    }
+
+    .left{flex:1; display:flex; justify-content:center; align-items:center;}
+    .balloon-bunch{width:320px; height:420px; position:relative;}
+    .balloon{position:absolute; width:120px; transform-origin:center bottom;}
+    .b1{left:8%; bottom:6%; animation:rise 6s ease-in-out infinite}
+    .b2{left:40%; bottom:14%; width:140px; animation:rise 5.2s ease-in-out infinite}
+    .b3{right:6%; bottom:10%; width:110px; animation:rise 6.6s ease-in-out infinite}
+
+    @keyframes rise{
+      0%{transform:translateY(0) rotate(-6deg)}
+      50%{transform:translateY(-20px) rotate(6deg)}
+      100%{transform:translateY(0) rotate(-6deg)}
+    }
+
+    .right{flex:1; padding:16px; display:flex; flex-direction:column;}
+    .badge{font-family:Merienda; color:var(--accent); background:rgba(255,45,122,0.08); padding:8px 14px; border-radius:18px;}
+
+    h1{font-family:Merienda; font-size:3.1rem; color:var(--accent-2); margin:16px 0 6px;}
+    .subtitle{font-size:1.05rem; color:var(--muted); margin-bottom:18px;}
+
+    .action-row{display:flex; gap:12px;}
+
+    .btn{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white; padding:12px 18px;
+      border-radius:24px; border:2px solid var(--accent-2);
+      font-weight:600; cursor:pointer;
+      box-shadow:0 0 14px rgba(255,130,180,0.45);
+      transition:.25s ease;
+    }
+
+    .btn.secondary{
+      background:transparent;
+      color:var(--accent-2);
+      border:2px solid var(--accent-2);
+    }
+
+    .btn:hover{transform:scale(1.07); box-shadow:0 0 20px rgba(255,120,180,0.6);}
+    .btn.secondary:hover{color:var(--accent); border-color:var(--accent); box-shadow:0 0 20px rgba(255,140,200,0.5);}
+
+    .btn:active{transform:scale(.97)}
+
+    #confettiCanvas{position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none;}
+
+    /* CUTE CLICK LABEL UNDER BUTTONS */
+    .cute-click{
+      margin-top:10px;
+      text-align:center;
+      width:100%;
+      font-size:1rem;
+      color:var(--accent);
+      font-weight:700;
+      letter-spacing:0.5px;
+    }
+
+    .sparkle{
+      position:absolute; width:8px; height:8px; border-radius:50%; background:white;
+      box-shadow:0 0 18px white; opacity:0.85;
+    }
+
+    @media(max-width:880px){
+      .card{flex-direction:column; height:auto;}
+      h1{font-size:2.2rem;}
+      .right{text-align:center; align-items:center;}
+      .action-row{justify-content:center;}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stage">
+
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+
+    <div class="card">
+
+      <canvas id="confettiCanvas"></canvas>
+
+      <div class="left">
+        <div class="balloon-bunch">
+          <img class="balloon b1" src="https://pngimg.com/uploads/balloon/balloon_PNG4964.png">
+          <img class="balloon b2" src="https://pngimg.com/uploads/balloon/balloon_PNG4960.png">
+          <img class="balloon b3" src="https://pngimg.com/uploads/balloon/balloon_PNG4958.png">
+        </div>
+      </div>
+
+      <div class="right">
+
+        <div class="badge">For Princee</div>
+        <h1>Happy Birthday <span style="color:var(--accent)">Princee</span> 🎀</h1>
+        <div class="subtitle">May your day sparkle with smiles, hugs and sweet surprises ✨</div>
+
+        <div class="action-row">
+          <button class="btn secondary" id="confettiBtn">Celebrate🎀</button>
+          <button class="btn secondary" id="msgBtn">Messages 💬</button>
+        </div>
+
+        <!-- FINAL cute click label perfectly aligned below buttons -->
+        <div class="cute-click">Click ↑</div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Confetti Script */
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let W, H;
+
+    function resize(){
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      W = canvas.width; H = canvas.height;
+    }
+    window.onload = resize;
+    window.onresize = resize;
+
+    let confetti = [];
+
+    function random(a,b){return Math.random()*(b-a)+a;}
+
+    function spawn(){
+      for(let i=0;i<160;i++){
+        confetti.push({
+          x:random(0,W),
+          y:random(-H,0),
+          s:random(6,12),
+          vy:random(2,6),
+          vx:random(-1.5,1.5),
+          c:['#ff2d7a','#fff176','#8bc34a','#00bcd4','#ff8bcf'][Math.floor(random(0,5))]
+        });
+      }
+      animate();
+    }
+
+    function animate(){
+      ctx.clearRect(0,0,W,H);
+      confetti.forEach(p=>{
+        p.y+=p.vy; p.x+=p.vx;
+        ctx.fillStyle=p.c;
+        ctx.fillRect(p.x,p.y,p.s,p.s*0.6);
+      });
+      confetti=confetti.filter(p=>p.y<H+30);
+
+      if(confetti.length>0)
+        requestAnimationFrame(animate);
+    }
+
+    document.getElementById('confettiBtn').onclick=()=>spawn();
+
+    /* Messages Popup */
+    document.getElementById('msgBtn').onclick=()=>{
+      const overlay=document.createElement('div');
+      overlay.style="position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:9999";
+
+      const box=document.createElement('div');
+      box.style="width:min(520px,90%);background:white;border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,0.2)";
+
+      const msgs=[
+        "May your day be as bright as your smile ✨",
+        "You make moments sweeter — happy birthday! 🎂",
+        "Keep shining — world is lucky to have you 💖",
+        "Cake, hugs & unlimited smiles — today is yours! 🎉"
+      ];
+
+      box.innerHTML="<h3 style='margin:0 0 10px;font-size:18px;'>💬 Messages for Princee</h3>"+
+      msgs.map(m=>`<p style='margin:10px 0;font-size:15px;'>${m}</p>`).join("")+
+      `<button style="padding:10px 14px;background:linear-gradient(90deg,#ff2d7a,#ff83c7);color:white;border:0;border-radius:12px;cursor:pointer;font-weight:700;">Close</button>`;
+
+      box.querySelector("button").onclick=()=>overlay.remove();
+      overlay.appendChild(box);
+      document.body.appendChild(overlay);
+    };
+  </script>
+
+</body>
+</html>
